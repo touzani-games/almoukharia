@@ -1,6 +1,6 @@
 {
-  "versionCode": 73,
-  "versionName": "13.0",
+  "versionCode": 74,
+  "versionName": "13.1",
   "apkUrl": "https://touzani-games.github.io/almoukharia/AlMoukharia.apk",
-  "notes": "Refonte des animations : marche en 4 temps avec jambes alternées et poussière, respiration au repos, anticipation et torsion sur les coups, saut accroupi-décollage-atterrissage écrasé, recul, garde, victoire rebondissante et K.O. qui tombe."
+  "notes": "Révision complète : le spécial de Larbi (poêle), du Sakkah (chaqour) et de Tung Tung Sahur (épée) touche maintenant aussi à courte distance, au lieu de passer à côté quand l'adversaire est collé."
 }
