@@ -1,6 +1,6 @@
 {
-  "versionCode": 77,
-  "versionName": "13.4",
+  "versionCode": 78,
+  "versionName": "13.5",
   "apkUrl": "https://touzani-games.github.io/almoukharia/AlMoukharia.apk",
-  "notes": "Graphismes plus nets (résolution adaptée à l'écran), ombres et lumière sur les combattants, arrière-plan mis en cache et moins de lag : qualité automatique qui baisse si le téléphone ralentit."
+  "notes": "Suppression du fantôme transparent derrière les combattants (ancienne pose en fondu) : une seule image nette par combattant, animation toujours fluide."
 }
