@@ -1,6 +1,6 @@
 {
-  "versionCode": 74,
-  "versionName": "13.1",
+  "versionCode": 75,
+  "versionName": "13.2",
   "apkUrl": "https://touzani-games.github.io/almoukharia/AlMoukharia.apk",
-  "notes": "Révision complète : le spécial de Larbi (poêle), du Sakkah (chaqour) et de Tung Tung Sahur (épée) touche maintenant aussi à courte distance, au lieu de passer à côté quand l'adversaire est collé."
+  "notes": "Révision complète : écrans boutique/tournoi/histoire/pause/fin opaques (plus de barres de vie derrière les titres), menu corrigé sur petits écrans, signature entière, score dans le bon ordre."
 }
