@@ -1,6 +1,6 @@
 {
-  "versionCode": 75,
-  "versionName": "13.2",
+  "versionCode": 77,
+  "versionName": "13.4",
   "apkUrl": "https://touzani-games.github.io/almoukharia/AlMoukharia.apk",
-  "notes": "Révision complète : écrans boutique/tournoi/histoire/pause/fin opaques (plus de barres de vie derrière les titres), menu corrigé sur petits écrans, signature entière, score dans le bon ordre."
+  "notes": "Graphismes plus nets (résolution adaptée à l'écran), ombres et lumière sur les combattants, arrière-plan mis en cache et moins de lag : qualité automatique qui baisse si le téléphone ralentit."
 }
