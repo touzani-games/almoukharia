@@ -15,13 +15,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Reassemble APK
+      - name: Reassemble APK and web game
         run: |
           mkdir -p _site
           cat chunks/apk.part-* > _site/AlMoukharia.apk
+          cat chunks/web.part-* > _site/index.html
           cp version.json _site/version.json
-          printf '<!doctype html><title>AlMoukharia</title><p>AlMoukharia</p>' > _site/index.html
+          test -s _site/AlMoukharia.apk
+          test -s _site/index.html
+          test -s _site/version.json
           ls -lh _site
+          md5sum _site/AlMoukharia.apk _site/index.html _site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
