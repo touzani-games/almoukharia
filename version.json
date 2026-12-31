@@ -1,6 +1,6 @@
 {
-  "versionCode": 78,
-  "versionName": "13.5",
+  "versionCode": 79,
+  "versionName": "13.6",
   "apkUrl": "https://touzani-games.github.io/almoukharia/AlMoukharia.apk",
-  "notes": "Suppression du fantôme transparent derrière les combattants (ancienne pose en fondu) : une seule image nette par combattant, animation toujours fluide."
+  "notes": "المقلة ديال العربي ولات كتوصل دايماً (حتى ضد المش)، الضربات العادية ولات كتوصل، سحور ولى كيمشي مستقيم وكيشوف فالخصم، واللبسات ما كتبدلش الضرب."
 }
