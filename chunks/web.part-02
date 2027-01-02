@@ -551,15 +551,15 @@ function dealDamage(att,def,base,label){if(def.ko){att._shockNext=false;return}c
 let chainMul=1;if(att.lastAtk){att.chain=att.chainT>0?att.chain.concat(att.lastAtk).slice(-3):[att.lastAtk];att.chainT=110;
 for(const k of Object.keys(CHAINS)){if(att.chain.join(',').endsWith(k)){chainMul=CHAINS[k][1];say('🔗 '+CHAINS[k][0]);addFloater({x:def.x,y:def.y-210,txt:'🔗',t:30});att.chain=[];break}}}
 att.combo=att.comboT>0?att.combo+1:1;att.comboT=72;
-const bonus=(1+Math.min(.18,(att.combo-1)*.03))*(att.combo>6?.35:att.combo>3?.55:1)*(att===E?.78:1);
+const bonus=(1+Math.min(.3,(att.combo-1)*.06))*(att.combo>6?.8:1)*(att===E?.78:1);
 const rageMul=att.hp<att.maxHp*.32?1.14:1;const crit=!def.blocking&&Math.random()<.07;let dmg=base*(label==='Projectile'?.66:1.02)*(0.8+t.pow/12)*bonus*(1+(chainMul-1)*.45)*rageMul*(crit?1.28:1)*(att._ultT>0?att._ultMul:1)*(att.phase2?1.18:1);if(crit){addFloater({x:def.x,y:def.y-225,txt:'CRITIQUE !',t:34});shake=Math.max(shake,5);burst(def.x,def.y-140,'#ffd23f',12,6)}
 const blocked=def.blocking&&def.y>=GROUND-6;
 const _grace=def===P&&!blocked&&att._ultT<=0&&frame-(def._lastHitFrame||-99)<16;if(_grace)dmg*=.3;def._lastHitFrame=frame;
 if(blocked){dmg*=.22;SFX.block();burst(def.x-def.flip*30,def.y-115,'#ffe082',8,3)}
 else{SFX.hurt();if(att.combo<3&&Math.random()<.10)say(HIT_PHRASES[Math.floor(Math.random()*HIT_PHRASES.length)])}
-def.hp=Math.max(0,def.hp-dmg);def.vx=att.flip*(blocked?2:base>=15?7.5:base>=11?6:base>=9?5:4);def.hurtT=blocked?4:(_grace?Math.min(def.hurtT,3):(base>=15?10:7));
+def.hp=Math.max(0,def.hp-dmg);def.hurtT=blocked?4:(_grace?Math.min(def.hurtT,3):(base>=15?10:7));
 if(att.combo>=7&&!blocked){def.vx=att.flip*15;def.vy=-6;def.hurtT=6;att.combo=0;att.comboT=0;say('💨 '+F[def.idx].name+' s\'échappe du combo !');burst(def.x,def.y-120,'#b2ffff',20,7)}
-if((def.x<120&&att.flip<0)||(def.x>W-120&&att.flip>0))att.x-=att.flip*10;def.flashT=blocked?2:4;hitStopMs=Math.max(hitStopMs,blocked?18:base>=15?48:base>=11?36:base>=9?26:16);if(blocked)def.blockT=6;if(att._shockNext){att._shockNext=false;if(blocked){def.shockT=10;say('⚡ Garde : choc réduit !')}else{def.shockT=55;def.hurtT=Math.max(def.hurtT,26);say('⚡ ÉLECTROCUTÉ !')}tone(1400,.3,'sawtooth',.12,150);burst(def.x,def.y-120,'#ffee58',blocked?10:26,6)}def.vx=att.flip*(blocked?2.2:Math.min(13,4+base*.5));if(!blocked&&def.y<GROUND-6)def.vx=att.flip*Math.min(11,3.4+base*.42);
+if((def.x<120&&att.flip<0)||(def.x>W-120&&att.flip>0))att.x-=att.flip*10;def.flashT=blocked?2:4;hitStopMs=Math.max(hitStopMs,blocked?18:base>=15?48:base>=11?36:base>=9?26:16);if(blocked)def.blockT=6;if(att._shockNext){att._shockNext=false;if(blocked){def.shockT=10;say('⚡ Garde : choc réduit !')}else{def.shockT=55;def.hurtT=Math.max(def.hurtT,26);say('⚡ ÉLECTROCUTÉ !')}tone(1400,.3,'sawtooth',.12,150);burst(def.x,def.y-120,'#ffee58',blocked?10:26,6)}const _escape=!blocked&&def.hurtT===6&&def.vy===-6&&att.combo===0;if(!_escape)def.vx=att.flip*(blocked?2.2:Math.min(13,4+base*.5));if(!_escape&&!blocked&&def.y<GROUND-6)def.vx=att.flip*Math.min(11,3.4+base*.42);
 att.energy=Math.min(100,att.energy+(att.hp<att.maxHp*.32?8:5.5)+Math.min(6,Math.max(0,att.combo-1)*1.2));def.energy=Math.min(100,def.energy+(def.hp<def.maxHp*.32?7:4.5));{const _rk=att.combo>=8?3:att.combo>=5?2:att.combo>=3?1:0;if(_rk>(att._comboRank||0)){att._comboRank=_rk;const _rw=['','Bien ! 👊','Super ! 🔥','INCROYABLE ! 🌟'][_rk];/* combo shown once, side counter only */if(att===P){const _pts=[0,2,5,10][_rk];addPoints(_pts);addFloater({x:att.x,y:att.y-225,txt:'+'+_pts+' pts ⭐',t:34})}}}if(blocked){att.combo=0;att.comboT=0;att._comboRank=0}else{def.combo=0;def.comboT=0;def._comboRank=0}{const _dv=Math.max(1,Math.round(dmg));let _df=floaters.find(fl=>fl.kind==='dmg'&&fl.owner===def&&fl.t>8);if(_df){_df.val+=_dv;_df.txt='-'+_df.val;_df.x=def.x;_df.y=Math.min(_df.y,def.y-205);_df.t=30}else addFloater({kind:'dmg',owner:def,val:_dv,x:def.x,y:def.y-205,txt:'-'+_dv,t:30})}
 burst(def.x,def.y-125*F[def.idx].h,blocked?'#ffe082':'#ff5252',blocked?8:16,5);if(!blocked&&base>=9)burst(def.x,def.y-140*F[def.idx].h,base>=15?'#ffffff':'#ffe082',base>=15?14:8,base>=15?8:6);
 shake=Math.max(shake,blocked?2:base>=15?7:base>=11?5.5:base>=9?4:3);cheer(base>=11||chainMul>1);if(!blocked&&att.combo>=3)commentate('combo',att,def);else if(!blocked&&(dmg>=15||base>=15))commentate('big',att,def);
@@ -617,7 +617,7 @@ if(f.y>=GROUND){
       if(Math.abs(foe.x-f.x)<235&&foe.y>=GROUND-6)dealDamage(f,foe,26,'Séisme');
 projectiles.push({x:f.x+f.flip*70,y:GROUND-70,vx:f.flip*9,owner:f,dmg:26,col:'#ffb74d',r:58,kind:'slamwave',dir:f.flip});say('La terre a tremblé ! 💥')}
     else if(fallV>2.6){f.landT=Math.max(f.landT||0,fallV>5?Math.min(10,5+Math.round(fallV*.55)):4);
-      for(let i=0;i<6;i++)particles.push({x:f.x+(Math.random()-.5)*70,y:GROUND-2,vx:(Math.random()-.5)*3.4,vy:-Math.random()*1.1,life:13+Math.random()*9,col:'rgba(230,220,200,.85)',r:2.2+Math.random()*2.8,dust:1})}
+      for(let i=0,_n=fallV>5?11:6;i<_n;i++)particles.push({x:f.x+(Math.random()-.5)*(fallV>5?110:70),y:GROUND-2,vx:(Math.random()-.5)*3.4,vy:-Math.random()*1.1,life:13+Math.random()*9,col:'rgba(230,220,200,.85)',r:2.2+Math.random()*2.8,dust:1})}
   }
   f.y=GROUND;f.vy=0;
 }
@@ -1125,7 +1125,7 @@ renderBoard();requestAnimationFrame(loop);
 setTimeout(()=>{try{const _r=loadArena('cafe');const _apply=()=>{const m=document.getElementById('menu');if(m){m.style.backgroundImage='linear-gradient(180deg,rgba(5,2,16,.38),rgba(5,2,16,.82)),url('+ARENA_SRC.cafe+')';m.style.backgroundSize='cover';m.style.backgroundPosition='center'}};if(_r&&_r.complete)_apply();else if(_r)_r.onload=_apply}catch(e){}},700);setTimeout(()=>{const b=document.getElementById('boot');if(b)b.remove()},300);
 </script><script>
 /* ===== v12.2 in-app update checker ===== */
-const APP_VERSION_CODE=83,APP_VERSION_NAME='13.10';
+const APP_VERSION_CODE=84,APP_VERSION_NAME='13.11';
 const UPDATE_URL='https://touzani-games.github.io/almoukharia/version.json';
 let _updInfo=null,_updToastT=null;
 function _updToast(msg){const t=document.getElementById('updateToast');if(!t)return;t.textContent=msg;t.classList.remove('hidden');clearTimeout(_updToastT);_updToastT=setTimeout(()=>t.classList.add('hidden'),3600)}
@@ -1567,7 +1567,7 @@ addEventListener('keydown',function(e){
  }});
 
 applyQuality();
-setTimeout(function(){toast('✨ v13.10 : گرافيك وسلاسة أحسن ! 🔥')},1600);
+setTimeout(function(){toast('✨ v13.11 : الكومبو ولّى أقوى ! 🔥')},1600);
 })();
 </script>
 
