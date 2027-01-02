@@ -10,10 +10,10 @@ const _decoding={};function decodeOutfitAsync(slug,id){const key=slug+'_'+id;if(
 function loadFighterSprites(slug,alt){['','_punch','_kick','_hurt','_block','_walk1','_walk2','_jump','_victory','_ko','_special'].forEach(s=>{if(SPRITE_SRC[slug+s])loadSprite(slug+s)});if(alt)['_alt','_alt_punch','_alt_kick'].forEach(s=>{if(SPRITE_SRC[slug+s])loadSprite(slug+s)});try{const _m=loadMeta();if(/^outfit[123]$/.test(_m.equippedId[slug]||''))decodeOutfitAsync(slug,_m.equippedId[slug])}catch(e){}}
 function preloadSelected(){try{loadArena(arena);const m=loadMeta();loadFighterSprites(F[sel1].slug,m.equippedId[F[sel1].slug]==='alt');if(mode==='ai'&&selStep===2)loadFighterSprites(F[sel2].slug,(m.owned[F[sel2].slug]||[]).includes('alt'));const keys=(mode==='ai'&&selStep===2)?[F[sel1].slug,F[sel2].slug]:[F[sel1].slug];const pending=Object.keys(SPRITES).filter(k=>keys.some(sl=>k===sl||k.startsWith(sl+'_'))&&SPRITES[k]&&!SPRITES[k].complete);const hint=document.getElementById('loadHint');if(hint){if(pending.length){hint.classList.remove('hidden');let left=pending.length;const done=()=>{if(--left<=0)hint.classList.add('hidden')};pending.forEach(k=>{SPRITES[k].addEventListener('load',done,{once:true});SPRITES[k].addEventListener('error',done,{once:true})});setTimeout(()=>hint.classList.add('hidden'),6000)}else hint.classList.add('hidden')}}catch(e){}}
 const $=id=>document.getElementById(id);
-const cv=$('cv'),ctx=cv.getContext('2d');let W=960;const H=540;let GROUND=490;
+const cv=$('cv'),ctx=cv.getContext('2d');let W=960;const H=540;let GROUND=532;
 const ARENA_NAMES={cafe:'Café La Torche ☕',hood:'حي الشيبة 04 🏘',ainkhadem:'عين خادم 💧',aindhiba:'عين الذهيبة 🌿',ifrane:'إفران 🦁',babmansour:'باب منصور 🏛',chefchaouen:'شفشاون 💙',twin:'Twin Center Casablanca 🌆'};
 const ARENA_LIST=['cafe','hood','ainkhadem','aindhiba','ifrane','babmansour','chefchaouen','twin'];
-const ARENA_GROUND={cafe:490,hood:484,ainkhadem:488,aindhiba:486,ifrane:488,babmansour:486,chefchaouen:490,twin:492}; /* v13.10: floor room under feet for shadow/reflection */
+const ARENA_GROUND={cafe:532,hood:536,ainkhadem:530,aindhiba:532,ifrane:530,babmansour:532,chefchaouen:528,twin:536}; /* v13.12: feet planted on arena floor foreground */
 const ARENA_CROP_Y={cafe:0,hood:.55,ainkhadem:.82,aindhiba:.78,ifrane:.85,babmansour:.85,chefchaouen:.82,twin:.5};
 // v11.8: per-arena light so fighters sit IN the photo (tint + rim colour + light direction)
 const ARENA_LIGHT={cafe:{f:'sepia(.14) hue-rotate(-8deg) brightness(1.03)',rim:'rgba(255,190,110,.50)',dir:1},
@@ -24,7 +24,7 @@ ifrane:{f:'brightness(1.04) saturate(1.04)',rim:'rgba(255,255,255,.45)',dir:1},
 babmansour:{f:'sepia(.18) hue-rotate(-10deg) brightness(1.02)',rim:'rgba(255,205,130,.48)',dir:-1},
 chefchaouen:{f:'brightness(1.02) saturate(1.08) hue-rotate(10deg)',rim:'rgba(150,200,255,.45)',dir:1},
 twin:{f:'brightness(1.04) saturate(1.10) contrast(1.04)',rim:'rgba(200,230,255,.48)',dir:-1}};
-function applyArenaGround(){GROUND=ARENA_GROUND[arena]||504;if(P&&P.y>GROUND)P.y=GROUND;if(E&&E.y>GROUND)E.y=GROUND}let DPR=1,qualityCap=2.5,_fpsAcc=0,_fpsN=0,_slowT=0,fxLevel=0;const PARTICLE_CAP=56;function particleCap(){return [56,42,28,18][fxLevel]||18}
+function applyArenaGround(){GROUND=ARENA_GROUND[arena]||532;if(P&&P.y>GROUND)P.y=GROUND;if(E&&E.y>GROUND)E.y=GROUND}let DPR=1,qualityCap=2.5,_fpsAcc=0,_fpsN=0,_slowT=0,fxLevel=0;const PARTICLE_CAP=56;function particleCap(){return [56,42,28,18][fxLevel]||18}
 let mode='ai',diff=1,arena='cafe',sel1=5,sel2=6,selStep=1;
 let P=null,E=null,running=false,paused=false,roundNum=1,timer=60,roundState='idle',stateT=0,shake=0,particles=[],projectiles=[],banner='',bannerT=0,bannerPrio=0,comment='',commentT=0;
 let tour=null,muted=false,frame=0,cine=null,floaters=[],hitStop=0,hitStopMs=0,story=null,ultCine=null,vsT=0;const aiMemory={};
@@ -1019,9 +1019,9 @@ ctx.beginPath();ctx.arc(pr.x,pr.y,pr.r,0,7);ctx.fillStyle=pr.col;ctx.fill();
 ctx.beginPath();ctx.arc(pr.x-pr.vx*1.6,pr.y,pr.r*.65,0,7);ctx.fillStyle='rgba(255,200,80,.65)';ctx.fill();
 if(pr.kind==='chain'){ctx.strokeStyle='#bdbdbd';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(pr.owner.x,pr.y);ctx.lineTo(pr.x,pr.y);ctx.stroke()}});
 [P,E].forEach(f=>{const airH=Math.max(0,GROUND-f.y),_al2=ARENA_LIGHT[arena]||ARENA_LIGHT.cafe;
-const sw=Math.max(34,(f._dw||120)*.42)*(1-Math.min(.45,airH/320));
+const sw=Math.max(52,(f._dw||150)*.58)*(1-Math.min(.45,airH/320));
 const _sx=f.x+_al2.dir*Math.min(16,airH*.07);
-ctx.save();ctx.globalAlpha=.62-Math.min(.34,airH/560);ctx.drawImage(shadowSprite(),_sx-sw,GROUND+2-13,sw*2,26);ctx.globalAlpha=.24-Math.min(.14,airH/700);ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(_sx,GROUND+3,sw*.55,6,0,0,7);ctx.fill();ctx.restore();
+ctx.save();ctx.globalAlpha=.85-Math.min(.4,airH/560);ctx.drawImage(shadowSprite(),_sx-sw,GROUND+2-13,sw*2,26);ctx.globalAlpha=.42-Math.min(.2,airH/700);ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(_sx,GROUND+3,sw*.55,6,0,0,7);ctx.fill();ctx.restore();
 });
 [E,P].forEach(f=>{if(f.phase2){const _pu=1+Math.sin(frame/5)*.06;ctx.save();const _ag=ctx.createRadialGradient(f.x,f.y-125,10,f.x,f.y-125,150*_pu);_ag.addColorStop(0,'rgba(255,60,20,.42)');_ag.addColorStop(.6,'rgba(213,0,0,.26)');_ag.addColorStop(1,'rgba(213,0,0,0)');ctx.fillStyle=_ag;ctx.beginPath();ctx.ellipse(f.x,f.y-125,105*_pu,150*_pu,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,110,0,.75)';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<7;i++){const _ax=f.x-70+i*23,_ah=34+((frame*3+i*37)%46);ctx.moveTo(_ax,f.y-6);ctx.quadraticCurveTo(_ax+8,f.y-_ah*.6,_ax-4,f.y-_ah)}ctx.stroke();ctx.restore()}});
 drawFigure(ctx,E,E.x,E.y,1,E.flip);drawFigure(ctx,P,P.x,P.y,1,P.flip);
@@ -1125,7 +1125,7 @@ renderBoard();requestAnimationFrame(loop);
 setTimeout(()=>{try{const _r=loadArena('cafe');const _apply=()=>{const m=document.getElementById('menu');if(m){m.style.backgroundImage='linear-gradient(180deg,rgba(5,2,16,.38),rgba(5,2,16,.82)),url('+ARENA_SRC.cafe+')';m.style.backgroundSize='cover';m.style.backgroundPosition='center'}};if(_r&&_r.complete)_apply();else if(_r)_r.onload=_apply}catch(e){}},700);setTimeout(()=>{const b=document.getElementById('boot');if(b)b.remove()},300);
 </script><script>
 /* ===== v12.2 in-app update checker ===== */
-const APP_VERSION_CODE=84,APP_VERSION_NAME='13.11';
+const APP_VERSION_CODE=85,APP_VERSION_NAME='13.12';
 const UPDATE_URL='https://touzani-games.github.io/almoukharia/version.json';
 let _updInfo=null,_updToastT=null;
 function _updToast(msg){const t=document.getElementById('updateToast');if(!t)return;t.textContent=msg;t.classList.remove('hidden');clearTimeout(_updToastT);_updToastT=setTimeout(()=>t.classList.add('hidden'),3600)}
@@ -1709,7 +1709,7 @@ drawArenaCached=function(){
   if(P&&E&&running&&fxLevel<3){
    var mid=(P.x+E.x)/2,dist=Math.abs(P.x-E.x);
    var tz=(ultCine||cine)?1.10:Math.max(1.025,Math.min(1.085,1.11-dist/1500));
-   var tx=Math.max(-30,Math.min(30,-(mid-W/2)*.07)),ty=7;
+   var tx=Math.max(-30,Math.min(30,-(mid-W/2)*.07)),ty=-10;
    cam.x+=(tx-cam.x)*.055;cam.y+=(ty-cam.y)*.055;cam.z+=(tz-cam.z)*.05;
    stats1310.camZoom=cam.z;
    ctx.save();
